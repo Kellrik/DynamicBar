@@ -2,6 +2,9 @@
 
 ## Manual hardware validation
 
+- [x] Record the owner’s report of stable physical Touch Bar operation during normal use on the development Mac.
+- [x] Record the previously verified native ARM64 build.
+
 Use a dedicated macOS test account or a second compatible Mac and sample data.
 
 - Build and install from a clean home. Import the preset in BTT, check plugin discovery and full-width touch handling, quit and reopen BTT, upgrade, roll back and remove the test install.
@@ -27,8 +30,10 @@ Use a dedicated macOS test account or a second compatible Mac and sample data.
 - [x] Add required LuaJIT and AppleScript checks and cover Python 3.10 and 3.14 on macOS.
 - [x] Review the gallery and available Git history for sensitive data. The gallery copy obscures the Spotify artwork. The original artwork remains in the initial commit, and the existing commits contain author and committer email addresses outside GitHub’s no-reply format. Resolve these findings before opening the repository.
 - [ ] Confirm distribution rights for the SVG banner and minimal BTT preset. The banner is self-contained SVG and the preset configures one Dynamic Bar widget. Their authorship and distribution permissions remain unverified.
-- [ ] Complete physical Touch Bar validation for v0.6.0.
+- [ ] Complete the individual physical Touch Bar checks listed above.
 - [ ] Verify clean installation on a separate macOS setup.
+- [ ] Approve the history rewrite, replace old commit email addresses and the original Spotify artwork in reachable history, and assess any remaining GitHub exposure.
+- [ ] Verify the final release commit and CI, and validate the source ZIP and its SHA-256 checksum.
 - [ ] Approve public repository visibility.
 - [ ] Enable [GitHub Private Vulnerability Reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
 - [ ] Publish v0.6.0 using the [draft release notes](release-notes-v0.6.0.md).
@@ -40,40 +45,6 @@ Use a dedicated macOS test account or a second compatible Mac and sample data.
 - **Topics** · `macos`, `touchbar`, `bettertouchtool`, `swift`, `python`, `lua`, `neovim`, `developer-tools`, `productivity`, `apple-silicon`
 - **License** · MIT
 
-## Owner commands
+## Publication sequence
 
-Run these from the prepared source directory only after approval. Choose an authorized GitHub account or organization. Use your approved Git identity and review the email recorded in the commit.
-
-```sh
-git init -b main
-git add -- .
-git status --short
-git diff --cached --check
-git diff --cached --stat
-git var GIT_AUTHOR_IDENT
-git diff --cached
-git commit -m "Initial release candidate v0.6.0"
-
-gh auth status
-repo='Kellrik/DynamicBar'
-gh repo create "$repo" --private --source=. --remote=origin --push \
-  --description 'A context-aware Touch Bar workspace for macOS, powered by BetterTouchTool.'
-gh repo edit "$repo" \
-  --add-topic macos,touchbar,bettertouchtool,swift,python,lua,neovim,developer-tools,productivity,apple-silicon
-gh run list --repo "$repo"
-```
-
-After resolving the publication findings, completing hardware validation, verifying the workflow and obtaining explicit authorization for public release:
-
-```sh
-gh repo edit "$repo" --visibility public --accept-visibility-change-consequences
-# Enable confidential reporting:
-gh api --method PUT "repos/$repo/private-vulnerability-reporting"
-# Once the final release commit is present on main, tag that commit:
-release_commit='REPLACE_WITH_VERIFIED_COMMIT'
-git tag -a v0.6.0 -m 'Dynamic Bar v0.6.0' "$release_commit"
-git push origin refs/tags/v0.6.0
-gh release create v0.6.0 --repo "$repo" --target main --title "v0.6.0 — Initial Public Release" --notes-file docs/release-notes-v0.6.0.md --verify-tag
-```
-
-Replace `REPLACE_WITH_VERIFIED_COMMIT` with the approved commit ID on GitHub's `main` branch. [GitHub CLI create](https://cli.github.com/manual/gh_repo_create) · [GitHub CLI edit](https://cli.github.com/manual/gh_repo_edit)
+After the privacy and asset checks, record the final commit, verify CI and provide the source archive checksum to the owner. Obtain explicit approval before changing visibility. Enable private vulnerability reporting, verify any resulting documentation commit and regenerate the source archive from the final commit. Publish the annotated `v0.6.0` tag and **Dynamic Bar v0.6.0 — Public Beta** as a GitHub pre-release with the source ZIP and checksum.

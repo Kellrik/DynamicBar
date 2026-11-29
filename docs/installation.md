@@ -2,7 +2,7 @@
 
 ## Tested environment
 
-Development and physical testing of earlier builds took place on a 13-inch MacBook Pro M1 (2020, `MacBookPro17,1`), Apple Silicon ARM64, physical Touch Bar, macOS 27.2.1 (26B131). The release-preparation build used BTT 6.1168. Neovim development used 0.12.6 with LuaJIT 2.1. Serial development used an Arduino Nano (ATmega328P), FT232R USB UART and ESP32 DevKit V1, including 9600 and 115200 baud. The full v0.6.0 clean install and hardware interaction checklist require manual validation.
+Development and physical testing of earlier builds took place on a 13-inch MacBook Pro M1 (2020, `MacBookPro17,1`), Apple Silicon ARM64, physical Touch Bar, macOS 27.2.1 (26B131). The release-preparation build used BTT 6.1168. Neovim development used 0.12.6 with LuaJIT 2.1. Serial development used an Arduino Nano (ATmega328P), FT232R USB UART and ESP32 DevKit V1, including 9600 and 115200 baud. The owner reported stable operation during normal use on the development Mac, and a native ARM64 plugin build was verified during release preparation. The full hardware interaction checklist and independent clean installation remain pending.
 
 ## Required dependencies
 
@@ -76,4 +76,4 @@ Run `bash uninstall.sh` from the installation source. It removes its plugin and 
 
 ## Untested compatibility
 
-Intel Macs, other Mac models and other macOS releases have no verified support claim. A second-Mac clean installation, import of the shipped preset, and the physical interaction checks for the prepared release remain to be confirmed.
+Intel Macs, other Mac models and other macOS releases have no verified support claim. A second-Mac clean installation, including import of the shipped preset, and the full physical interaction checklist remain to be confirmed.

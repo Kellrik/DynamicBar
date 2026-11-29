@@ -1,31 +1,43 @@
-# v0.6.0 — Initial Public Release
+# Dynamic Bar v0.6.0 — Public Beta
 
-Dynamic Bar adapts the physical Touch Bar to the active macOS app and iTerm2 session. It uses a native Swift/AppKit plugin for BetterTouchTool, with local Python workers and an optional Neovim bridge.
+## Overview
 
-## Main features
+Dynamic Bar is a context-aware Touch Bar workspace for macOS, powered by BetterTouchTool. It provides native system controls, application-specific workspaces and developer tools.
 
-- Dashboard for CPU, memory, network and optional thermal metrics.
-- Spotify playback, seek, repeat and volume controls.
-- iTerm2 workspaces for directories, Git, processes, project tasks, shell history and USB serial.
-- Neovim diagnostics, buffer and symbol navigation, and minimap.
-- Finder file operations and system controls for brightness, audio devices and windows.
+## Highlights
+
+- System Dashboard for CPU, memory, network and optional thermal metrics.
+- Spotify playback controls with interactive seeking and automatic overlay dismissal.
+- iTerm2 Terminal Workspace with Git, Process Monitor, Project Builder and USB / Serial Monitor.
+- Neovim workspace with diagnostics, buffer and symbol navigation, and an interactive minimap.
+- Finder file utilities and System Tools with native brightness and volume controls.
 
 ## Installation
 
-Use an Apple Silicon MacBook Pro with a physical Touch Bar, BetterTouchTool in `/Applications` with its bundled Swift plugin header and framework, Xcode Command Line Tools, and Python 3.10+ with `venv` and pip. BetterTouchTool requires a separate paid license after its trial. The installer provisions `psutil` and `pyserial`.
+Download and extract `DynamicBar-v0.6.0.zip` from the release assets or clone the repository. From the source directory, run:
 
 ```sh
-git clone https://github.com/Kellrik/DynamicBar.git
-cd DynamicBar
 bash install.sh
 ```
 
-If the repository is still private, authenticate with an account that has access before cloning. On first launch, enable Touch Bar support in BetterTouchTool and import `config/Dynamic Bar.bttpreset`. Grant Accessibility and app-specific Automation permissions as needed. iTerm2 with zsh, Spotify and Neovim enable their respective workspaces.
+When BetterTouchTool opens, enable Touch Bar support and import `config/Dynamic Bar.bttpreset` on the first installation. Grant Accessibility and app-specific Automation permissions for the controls you use. [Detailed installation instructions](https://github.com/Kellrik/DynamicBar/blob/v0.6.0/docs/installation.md)
 
-## Tested environment and limitations
+## Requirements
 
-Earlier builds were exercised on a 13-inch M1 MacBook Pro (2020, `MacBookPro17,1`) running macOS 27.2.1 (26B131). Release preparation used BetterTouchTool 6.1168. Full physical validation of v0.6.0 and a clean install on a separate macOS setup are pending. Other Mac models, Intel Macs and other macOS releases remain unverified.
+Use an Apple Silicon MacBook Pro with a physical Touch Bar, BetterTouchTool in `/Applications` with its bundled Swift plugin header and BTTPluginSupport framework, Xcode Command Line Tools, and Python 3.10+ with `venv` and pip. The installer builds the plugin locally and installs `psutil` and `pyserial`. BetterTouchTool is sold separately and requires its own license for continued use after the trial.
 
-The installer depends on BetterTouchTool’s bundled SDK layout and uses ad-hoc code signing. Updates retain old Python environments. Uninstall retains configuration, caches, backups and environments. macOS controls Touch Bar dimming, and some features require optional converters or macOS permissions.
+iTerm2 with zsh, Spotify and Neovim are optional integrations. Some Finder conversions require external utilities.
 
-[Installation and dependencies](installation.md) · [Technical notes](technical-notes.md) · [Touch Bar gallery](gallery.md)
+## Tested environment
+
+Development used a 13-inch M1 MacBook Pro (2020, `MacBookPro17,1`) with a physical Touch Bar, macOS 27.2.1 (26B131) and BetterTouchTool 6.1168 during release preparation. A native ARM64 plugin build was verified, and the owner reported stable operation in normal use.
+
+## Known limitations
+
+This public beta has limited hardware coverage. A clean install on a separate Mac, other MacBook models, Intel Macs and other macOS versions remain unverified. Dynamic Bar relies on BetterTouchTool and uses private macOS APIs for supported display brightness controls. macOS controls Touch Bar dimming.
+
+[Technical notes](https://github.com/Kellrik/DynamicBar/blob/v0.6.0/docs/technical-notes.md) · [Touch Bar gallery](https://github.com/Kellrik/DynamicBar/blob/v0.6.0/docs/gallery.md)
+
+## License
+
+MIT License. Copyright (c) 2026 Katsuhiro.

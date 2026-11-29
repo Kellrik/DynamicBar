@@ -5,7 +5,7 @@
 A context-aware Touch Bar workspace for macOS, powered by BetterTouchTool.
 
 ![Version 0.6.0](https://img.shields.io/badge/version-v0.6.0-blue)
-![Release candidate](https://img.shields.io/badge/status-release%20candidate-555)
+[![Public Beta](https://img.shields.io/badge/status-public%20beta-555)](https://github.com/Kellrik/DynamicBar/releases/tag/v0.6.0)
 ![Apple Silicon macOS](https://img.shields.io/badge/platform-Apple%20Silicon%20macOS-333)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Source checks](https://github.com/Kellrik/DynamicBar/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Kellrik/DynamicBar/actions/workflows/checks.yml)
@@ -43,7 +43,7 @@ iTerm2 with zsh enables Terminal and Serial Monitor. Spotify, Neovim, Homebrew a
 
 ## Installation
 
-While the repository is private, authenticate to GitHub with an account that has repository access before cloning.
+Download and extract the source archive from the [v0.6.0 release](https://github.com/Kellrik/DynamicBar/releases/tag/v0.6.0) and run `bash install.sh` inside it, or clone the repository:
 
 ```sh
 git clone https://github.com/Kellrik/DynamicBar.git
@@ -55,7 +55,7 @@ After BetterTouchTool opens on the first installation, import the minimal preset
 
 ## Status and limitations
 
-v0.6.0 is an early release candidate. The development device is a 13-inch M1 MacBook Pro (2020, `MacBookPro17,1`) running macOS 27.2.1 (26B131). Other models, Intel Macs and other macOS versions are unverified. Full clean-install and physical gesture validation on a separate setup is pending.
+v0.6.0 is a public beta. The development device is a 13-inch M1 MacBook Pro (2020, `MacBookPro17,1`) running macOS 27.2.1 (26B131), with BetterTouchTool 6.1168. The owner reported stable Touch Bar operation during normal use, and a native ARM64 build was verified during release preparation. A clean installation on a separate Mac, other Mac models, Intel Macs and other macOS versions remain unverified.
 
 macOS controls OLED Touch Bar dimming. Display brightness relies on private APIs or an optional fallback. Finder conversion depends on installed converters. History filtering is best-effort. [Technical notes and limitations](docs/technical-notes.md#known-limitations)
 

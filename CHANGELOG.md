@@ -2,7 +2,7 @@
 
 Versions before v0.6.0 describe internal development builds.
 
-## v0.6.0 (release candidate)
+## v0.6.0 (Public Beta)
 
 - Prepared source installation, isolated Python environments, upgrades, rollback and removal.
 - Added release documentation, source checks and tests.

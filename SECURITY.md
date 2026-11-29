@@ -2,7 +2,7 @@
 
 ## Version scope
 
-Security reports should target v0.6.0, the current release candidate. Earlier versions were internal development builds.
+Security reports should target v0.6.0, the public beta. Earlier versions were internal development builds.
 
 ## Data and permissions
 
