@@ -40,9 +40,14 @@ class InstallationTests(unittest.TestCase):
         preflight = self.source / "install.sh"
         header = base / "BTTSwiftPluginHeader.h"
         header.touch()
+        self.framework = base / "BTTPluginSupport.framework"
+        self.framework.mkdir()
         preflight.write_text(preflight.read_text().replace(
             "/Applications/BetterTouchTool.app/Contents/Resources/BTTSwiftPluginHeader.h",
             f'"{header}"',
+        ).replace(
+            "/Applications/BetterTouchTool.app/Contents/Frameworks/BTTPluginSupport.framework",
+            f'"{self.framework}"',
         ))
         for command in ("open", "xcode-select", "xcrun"):
             self.executable(bin_dir / command, "exit 0\n")
@@ -94,6 +99,13 @@ cp "$FIXTURE_PLIST" "$bundle/Info.plist"
     def active_backup(self):
         name = (self.root / ".dynamicbar-release").read_text().strip()
         return self.root / "backups" / name
+
+    def test_missing_framework_stops_before_installation(self):
+        self.framework.rmdir()
+        result = self.run_release("install.sh", success=False)
+        self.assertIn("BTTPluginSupport.framework is missing", result.stderr)
+        self.assertFalse(self.root.exists())
+        self.assertFalse((self.source / "cache").exists())
 
     def test_clean_install_and_uninstall_preserve_unmanaged_files(self):
         self.run_release("install.sh")
