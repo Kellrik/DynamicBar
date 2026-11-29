@@ -1,0 +1,53 @@
+name: Source checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -m py_compile scripts/terminal.py scripts/metrics.py
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt
+      - run: python -B -m unittest discover -s tests -v
+      - name: Check Swift syntax
+        run: swiftc -frontend -parse scripts/DynamicBar.swift
+      - name: Check shell syntax
+        run: |
+          bash -n install.sh
+          bash -n rollback.sh
+          bash -n uninstall.sh
+          bash -n scripts/install-common.sh
+          sh -n scripts/build-plugin.sh
+          zsh -f -n scripts/terminal-hooks.zsh
+      - name: Check Lua syntax when a compiler is available
+        run: |
+          if command -v luac >/dev/null; then
+            luac -p scripts/dynamicbar-nvim.lua
+          elif command -v nvim >/dev/null; then
+            nvim --headless -u NONE -i NONE -n -l tests/check_lua.lua
+          else
+            echo 'Lua syntax check skipped (luac and Neovim unavailable).'
+          fi

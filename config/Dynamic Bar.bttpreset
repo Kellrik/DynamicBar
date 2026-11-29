@@ -1,0 +1,47 @@
+{
+  "BTTPresetName": "Dynamic Bar",
+  "BTTPresetUUID": "1E47E785-05A3-4848-97F9-5A0ED9ECB86D",
+  "BTTPresetContent": [
+    {
+      "BTTAppBundleIdentifier": "BT.G",
+      "BTTAppName": "Global",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTTriggers": [
+        {
+          "BTTTriggerType": 657,
+          "BTTTriggerTypeDescriptionReadOnly": "Dynamic Bar",
+          "BTTTriggerClass": "BTTTriggerTypeTouchBar",
+          "BTTUUID": "F2EDAE83-D8F8-4406-8407-D422998D9AA8",
+          "BTTAdditionalConfiguration": "local.dynamicbar.foundation",
+          "BTTOrder": 0,
+          "BTTMergeIntoTouchBarGroups": 0,
+          "BTTTriggerConfig": {
+            "BTTTouchBarButtonColor": "8, 8, 8, 255",
+            "BTTTouchBarItemIconWidth": 22,
+            "BTTTouchBarButtonTextAlignment": 0,
+            "BTTTouchBarButtonFontSize": 15,
+            "BTTTouchBarAlternateBackgroundColor": "75.323769, 75.323769, 75.323769, 255.000000",
+            "BTTTouchBarFreeSpaceBeforeButton": 0,
+            "BTTTouchBarBorderColor": "255.000000, 255.000000, 255.000000, 255.000000",
+            "BTTTouchBarAlwaysShowButton": false,
+            "BTTTBWidgetWidth": 1000,
+            "BTTTouchBarItemPlacement": 0,
+            "BTTTouchBarButtonHoverColor": "248.880000, 146.115000, 128.010000, 181.050000",
+            "BTTTouchBarIconInvert": false,
+            "BTTTouchBarIconTextOffset": 5,
+            "BTTTouchBarButtonWidth": 1000,
+            "BTTTouchBarOnlyShowIcon": false,
+            "BTTTouchBarFreeSpaceAfterButton": 0,
+            "BTTTouchBarButtonHeight": 15,
+            "BTTTouchBarItemIconHeight": 22,
+            "BTTTouchBarItemPadding": 0,
+            "BTTTouchBarButtonUseFixedWidth": 1
+          },
+          "BTTEnabled": 1,
+          "BTTEnabled2": 1
+        }
+      ]
+    }
+  ],
+  "BTTPresetSnapAreas": []
+}

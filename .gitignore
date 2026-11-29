@@ -1,0 +1,38 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.backup
+*.log
+.env
+.env.*
+venv/
+.venv/
+cache/
+backups/
+*.btttouchbarplugin/
+*.o
+*.zip
+*.bttpreset
+!config/Dynamic Bar.bttpreset
+*.btttouchbarplugin
+*.scpt
+*.tar
+*.tar.gz
+*.tmp
+*.swp
+*.orig
+*.bak
+*.state
+*.sock
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Original captures and local build products.
+/Scrinsots /
+/*.png
+*.dSYM/
+*.swiftmodule
+*.swiftdeps
+BTTSwiftPluginHeader.h
+BTTPluginSupport.framework/

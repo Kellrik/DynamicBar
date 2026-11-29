@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
+<rect width="1000" height="280" rx="24" fill="#080808"/>
+<g fill="#54C8FF"><rect x="53" y="43" width="8" height="25" rx="4"/><rect x="68" y="31" width="8" height="49" rx="4"/></g><g fill="#B6F56D"><rect x="83" y="21" width="8" height="69" rx="4"/><rect x="98" y="37" width="8" height="37" rx="4"/></g><rect x="113" y="46" width="8" height="19" rx="4" fill="#D98AFF"/>
+<text x="148" y="73" fill="white" font-family="sans-serif" font-size="50" font-weight="bold">Dynamic Bar</text>
+<text x="53" y="115" fill="#D8D8D2" font-family="sans-serif" font-size="22">Context-aware workspaces for macOS</text>
+<rect x="53" y="151" width="894" height="70" rx="15" fill="#141414" stroke="#444"/>
+<g font-family="monospace" font-size="18"><text x="80" y="193" fill="white">≡</text><text x="153" y="193" fill="#B6F56D">CPU 12%</text><text x="337" y="193" fill="#54C8FF">RAM 8.4 GB</text><text x="553" y="193" fill="#D98AFF">NET 1.2 MB/s</text><text x="790" y="193" fill="#FFD34E">42°C</text></g>
+<text x="53" y="253" fill="#888" font-family="sans-serif" font-size="13" letter-spacing="2">SWIFT / PYTHON / LUA — ILLUSTRATIVE INTERFACE</text></svg>
