@@ -47,7 +47,10 @@ jobs:
           brew install luajit
           luajit tests/check_lua.lua
       - name: Compile Spotify AppleScript
-        run: osacompile -o "$RUNNER_TEMP/dynamicbar-spotify.scpt" scripts/spotify.applescript
+        run: |
+          # osacompile resolves Spotify terms from the installed app dictionary.
+          brew install --cask spotify
+          osacompile -o "$RUNNER_TEMP/dynamicbar-spotify.scpt" scripts/spotify.applescript
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.10'
