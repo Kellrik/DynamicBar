@@ -14,4 +14,4 @@ Spotify artwork is loaded from HTTPS. The explicit Network Test makes a TCP conn
 
 ## Reporting a vulnerability
 
-After public release, once GitHub Private Vulnerability Reporting is enabled, use **Security → Advisories → Report a vulnerability** in the repository to send a confidential report. Keep sensitive reports and attachments out of public issues. Include the affected version, platform, impact and a description based on sanitized sample data.
+GitHub Private Vulnerability Reporting is enabled for Dynamic Bar. To send a confidential report, open **Security → Advisories → Report a vulnerability**. [Submit a private vulnerability report](https://github.com/Kellrik/DynamicBar/security/advisories/new) Keep sensitive reports and attachments out of public issues. Include the affected version, platform, impact and a description based on sanitized sample data.
