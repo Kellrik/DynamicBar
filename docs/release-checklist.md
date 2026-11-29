@@ -16,9 +16,9 @@ Use a dedicated macOS test account or a second compatible Mac and sample data.
 ## Private repository verification
 
 - [x] Review the local gallery and keep the original captures out of the source snapshot.
-- [ ] Verify `Kellrik/DynamicBar` is private and uses `main` as the default branch.
-- [ ] Verify the remote source tree, README, screenshots, documentation, workflow and issue templates.
-- [ ] Verify the pushed commit and review the GitHub Actions result.
+- [x] Confirmed `Kellrik/DynamicBar` is private and uses `main` as the default branch.
+- [x] Matched the GitHub source tree to the initial commit and checked the rendered README and gallery. Verified that the screenshots, documentation, workflow and issue templates are present.
+- [x] Verified the initial commit on `origin/main`. The initial source-check workflow completed successfully. [Initial GitHub Actions run](https://github.com/Kellrik/DynamicBar/actions/runs/46281414355)
 
 ## Publication review
 
