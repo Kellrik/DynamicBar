@@ -7,6 +7,8 @@ A context-aware Touch Bar workspace for macOS, powered by BetterTouchTool.
 ![Version 0.6.0](https://img.shields.io/badge/version-v0.6.0-blue)
 ![Release candidate](https://img.shields.io/badge/status-release%20candidate-555)
 ![Apple Silicon macOS](https://img.shields.io/badge/platform-Apple%20Silicon%20macOS-333)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Source checks](https://github.com/Kellrik/DynamicBar/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Kellrik/DynamicBar/actions/workflows/checks.yml)
 
 ![Physical Touch Bar capture of the dashboard showing CPU, memory, network and thermal metrics](docs/assets/screenshots/dashboard.png)
 
@@ -16,13 +18,13 @@ Dynamic Bar adapts the physical Touch Bar to the foreground application and the 
 
 | Workspace | What you can do |
 | --- | --- |
-| Dashboard | Monitor CPU, memory, network throughput and optional thermal readings. |
-| Spotify | Control playback, repeat, seeking and Spotify or system volume. |
-| Terminal | Navigate directories, work with Git, inspect processes, run project tasks and browse shell history. |
-| USB / Serial | Connect to one local serial device, monitor text or hex, and send clipboard text after confirmation. |
-| Neovim | View diagnostics, switch buffers, navigate symbols and use the interactive minimap. |
-| Finder | Convert or archive files, preview batch renames, copy paths and inspect checksums. |
-| System Tools | Adjust brightness and volume, choose audio devices, inspect system status and arrange windows. |
+| [Dashboard](docs/gallery.md#dashboard-and-monitoring) | Monitor CPU, memory, network throughput and optional thermal readings. |
+| [Spotify](docs/gallery.md#spotify) | Control playback, repeat, seeking and Spotify or system volume. |
+| [Terminal](docs/gallery.md#terminal) | Navigate directories, work with Git, inspect processes, run project tasks and browse shell history. |
+| [USB / Serial](docs/gallery.md#usb--serial) | Connect to one local serial device, monitor text or hex, and send clipboard text after confirmation. |
+| [Neovim](docs/gallery.md#neovim) | View diagnostics, switch buffers, navigate symbols and use the interactive minimap. |
+| [Finder](docs/gallery.md#finder) | Convert or archive files, preview batch renames, copy paths and inspect checksums. |
+| [System Tools](docs/gallery.md#system-tools) | Adjust brightness and volume, choose audio devices, inspect system status and arrange windows. |
 
 ![Terminal workspace with directory, Git, process, project and tool tiles](docs/assets/screenshots/terminal-workspace.png)
 
@@ -33,7 +35,7 @@ Dynamic Bar adapts the physical Touch Bar to the foreground application and the 
 ## Requirements
 
 - Apple Silicon MacBook Pro with a physical Touch Bar.
-- BetterTouchTool in `/Applications`, including its bundled Swift plugin header and BTTPluginSupport framework.
+- BetterTouchTool in `/Applications`, including its bundled Swift plugin header and BTTPluginSupport framework. BetterTouchTool is a separate paid application with a trial period. Dynamic Bar does not include a BetterTouchTool license.
 - Xcode Command Line Tools and Python 3.10+ with `venv` and pip. The installer provisions `psutil` and `pyserial` in a dedicated environment.
 - Accessibility and app-specific Automation permissions for the relevant controls.
 
@@ -41,13 +43,15 @@ iTerm2 with zsh enables Terminal and Serial Monitor. Spotify, Neovim, Homebrew a
 
 ## Installation
 
-From a checkout or extracted source directory:
+While the repository is private, authenticate to GitHub with an account that has repository access before cloning.
 
 ```sh
+git clone https://github.com/Kellrik/DynamicBar.git
+cd DynamicBar
 bash install.sh
 ```
 
-For a first installation, import `config/Dynamic Bar.bttpreset` in BetterTouchTool or add the Dynamic Bar native widget to Global at 1000 pt. Keep the existing widget when updating. [Installation, permissions, rollback and uninstallation](docs/installation.md)
+After BetterTouchTool opens on the first installation, import the minimal preset at `config/Dynamic Bar.bttpreset`. Keep the existing widget when updating. [Installation, permissions, rollback and uninstallation](docs/installation.md)
 
 ## Status and limitations
 
@@ -68,4 +72,4 @@ Possible directions include browser and embedded workspaces, serial plotting and
 
 ## License
 
-MIT is proposed and pending owner approval. BetterTouchTool, macOS and optional applications are distributed separately. [License proposal](LICENSE.proposed)
+Dynamic Bar’s own code is released under the MIT License. BetterTouchTool, macOS, third-party applications and dependencies retain their own licenses. [MIT License](LICENSE)

@@ -42,12 +42,14 @@ jobs:
           bash -n scripts/install-common.sh
           sh -n scripts/build-plugin.sh
           zsh -f -n scripts/terminal-hooks.zsh
-      - name: Check Lua syntax when a compiler is available
+      - name: Check Lua syntax with LuaJIT
         run: |
-          if command -v luac >/dev/null; then
-            luac -p scripts/dynamicbar-nvim.lua
-          elif command -v nvim >/dev/null; then
-            nvim --headless -u NONE -i NONE -n -l tests/check_lua.lua
-          else
-            echo 'Lua syntax check skipped (luac and Neovim unavailable).'
-          fi
+          brew install luajit
+          luajit tests/check_lua.lua
+      - name: Compile Spotify AppleScript
+        run: osacompile -o "$RUNNER_TEMP/dynamicbar-spotify.scpt" scripts/spotify.applescript
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.10'
+      - run: python -m pip install -r requirements.txt
+      - run: python -B -m unittest discover -s tests -v

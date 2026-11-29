@@ -10,9 +10,9 @@ The default workspace shows live system metrics.
 
 ## Spotify
 
-![Spotify playback with track artwork, seek rail, transport and volume controls](assets/screenshots/spotify-playback.png)
+![Spotify playback with seek rail, transport and volume controls](assets/screenshots/spotify-playback.png)
 
-The playback overlay brings track controls, seeking and audio adjustments into the current workspace.
+The playback overlay brings track controls, seeking and audio adjustments into the current workspace. The album artwork is obscured in this capture.
 
 ## Terminal
 

@@ -6,6 +6,8 @@ source "$here/scripts/install-common.sh"
 require_mac
 [ -f /Applications/BetterTouchTool.app/Contents/Resources/BTTSwiftPluginHeader.h ] ||
   die 'Install BetterTouchTool with its Swift plugin header in /Applications.'
+[ -d /Applications/BetterTouchTool.app/Contents/Frameworks/BTTPluginSupport.framework ] ||
+  die 'BTTPluginSupport.framework is missing. Install a BetterTouchTool build with native plugin support in /Applications.'
 xcode-select -p >/dev/null 2>&1 && xcrun --find swiftc >/dev/null 2>&1 &&
   xcrun --find clang >/dev/null 2>&1 || die 'Install the Xcode Command Line Tools and select a working toolchain.'
 python="${DYNAMICBAR_PYTHON:-$(command -v python3 || true)}"

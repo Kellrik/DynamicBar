@@ -1,4 +1,5 @@
-# Dynamic Bar: per-TTY prompt metadata. No command arguments or secrets saved.
+# Dynamic Bar: limited per-TTY metadata.
+# Full command lines and arguments are not recorded by this hook.
 [[ -o interactive && -n $TTY ]] || return 0
 autoload -Uz add-zsh-hook
 zmodload zsh/datetime

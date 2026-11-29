@@ -22,17 +22,23 @@ Use a dedicated macOS test account or a second compatible Mac and sample data.
 
 ## Publication review
 
-- Confirm copyright ownership and the final license text. Fill the placeholders in the MIT proposal if approved, then create the final `LICENSE` and update README.
-- Confirm provenance of project source, the BTT preset and banner. The source tree includes no vendored dependency packages or BTT SDK. Package metadata identifies psutil as BSD-3-Clause and pyserial as BSD. If bundling any third-party artifact later, check the distribution terms for that artifact and include applicable notices. [psutil metadata](https://pypi.org/project/psutil/) · [pyserial metadata](https://pypi.org/project/pyserial/)
-- Choose a private reporting channel and update `SECURITY.md`. GitHub's native private reporting applies to public repositories and can be enabled when changing visibility. [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
-- Review exactly what is staged, including commit identity. Run the workflow in the private repository and inspect its results before changing visibility. Review the manual validation results before tagging or publishing.
+- [x] Approve and add the [MIT License](../LICENSE) for Dynamic Bar’s own code, with copyright held by Katsuhiro.
+- [x] Pass the local automated test suite.
+- [x] Add required LuaJIT and AppleScript checks and cover Python 3.10 and 3.14 on macOS.
+- [x] Review the gallery and available Git history for sensitive data. The gallery copy obscures the Spotify artwork. The original artwork remains in the initial commit, and the existing commits contain author and committer email addresses outside GitHub’s no-reply format. Resolve these findings before opening the repository.
+- [ ] Confirm distribution rights for the SVG banner and minimal BTT preset. The banner is self-contained SVG and the preset configures one Dynamic Bar widget. Their authorship and distribution permissions remain unverified.
+- [ ] Complete physical Touch Bar validation for v0.6.0.
+- [ ] Verify clean installation on a separate macOS setup.
+- [ ] Approve public repository visibility.
+- [ ] Enable [GitHub Private Vulnerability Reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+- [ ] Publish v0.6.0 using the [draft release notes](release-notes-v0.6.0.md).
 
 ## Repository metadata
 
 - **Name** · `DynamicBar`
 - **Description** · A context-aware Touch Bar workspace for macOS, powered by BetterTouchTool.
 - **Topics** · `macos`, `touchbar`, `bettertouchtool`, `swift`, `python`, `lua`, `neovim`, `developer-tools`, `productivity`, `apple-silicon`
-- **License proposal** · MIT, pending owner approval
+- **License** · MIT
 
 ## Owner commands
 
@@ -57,17 +63,17 @@ gh repo edit "$repo" \
 gh run list --repo "$repo"
 ```
 
-After license approval, hardware validation, review of the workflow runs and explicit authorization for public release:
+After resolving the publication findings, completing hardware validation, verifying the workflow and obtaining explicit authorization for public release:
 
 ```sh
 gh repo edit "$repo" --visibility public --accept-visibility-change-consequences
-# If GitHub is the chosen confidential reporting channel:
+# Enable confidential reporting:
 gh api --method PUT "repos/$repo/private-vulnerability-reporting"
 # Once the final release commit is present on main, tag that commit:
 release_commit='REPLACE_WITH_VERIFIED_COMMIT'
 git tag -a v0.6.0 -m 'Dynamic Bar v0.6.0' "$release_commit"
 git push origin refs/tags/v0.6.0
-gh release create v0.6.0 --repo "$repo" --target main --title v0.6.0 --notes-from-tag --verify-tag
+gh release create v0.6.0 --repo "$repo" --target main --title "v0.6.0 — Initial Public Release" --notes-file docs/release-notes-v0.6.0.md --verify-tag
 ```
 
 Replace `REPLACE_WITH_VERIFIED_COMMIT` with the approved commit ID on GitHub's `main` branch. [GitHub CLI create](https://cli.github.com/manual/gh_repo_create) · [GitHub CLI edit](https://cli.github.com/manual/gh_repo_edit)
